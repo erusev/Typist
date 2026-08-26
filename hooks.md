@@ -43,14 +43,27 @@ A broken script never costs you a dictation. Typist types the raw transcript, sh
 - runs longer than 10 seconds (it's killed)
 - fails to launch
 
-## Example
+## Examples
+
+Branching on the app -- lowercase everything dictated into Slack, pass the rest through:
 
 ```sh
 #!/bin/sh
-# Lowercase everything dictated into Slack, pass the rest through.
 if [ "$TYPIST_APP" = "Slack" ]; then
   tr '[:upper:]' '[:lower:]'
 else
   cat
 fi
 ```
+
+Branching on the gesture -- hold Option (`⌥⇧⇧`) to run the dictation through an LLM, plain `⇧⇧` types it as spoken. `llm` stands in for whatever CLI you use:
+
+```sh
+#!/bin/sh
+case "$TYPIST_MODIFIERS" in
+  *option*) llm "Fix the punctuation and drop filler words. Reply with the text only." ;;
+  *)        cat ;;
+esac
+```
+
+The `*option*` glob matches whether or not other modifiers came with it, so `⌥⇧⇧` and `⌘⌥⇧⇧` both take that branch. Match on the exact string (`option`) to require Option alone. And if the `llm` call fails or prints nothing, you get the raw transcript rather than a lost dictation -- see Failure above.

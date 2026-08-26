@@ -60,10 +60,9 @@ Branching on the gesture -- hold Option (`⌥⇧⇧`) to run the dictation throu
 
 ```sh
 #!/bin/sh
-case "$TYPIST_MODIFIERS" in
-  *option*) llm "Fix the punctuation and drop filler words. Reply with the text only." ;;
-  *)        cat ;;
-esac
+if [ "$TYPIST_MODIFIERS" = "option" ]; then
+  llm "Fix the punctuation and drop filler words. Reply with the text only."
+else
+  cat
+fi
 ```
-
-The `*option*` glob matches whether or not other modifiers came with it, so `⌥⇧⇧` and `⌘⌥⇧⇧` both take that branch. Match on the exact string (`option`) to require Option alone. And if the `llm` call fails or prints nothing, you get the raw transcript rather than a lost dictation -- see Failure above.

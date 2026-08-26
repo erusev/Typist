@@ -27,10 +27,7 @@ The executable bit is the switch: `chmod -x hook` disables it without deleting i
 The dictation's context comes as environment variables, so one script can behave differently per app:
 
 - `TYPIST_APP` -- name of the frontmost app, e.g. `Slack`
-- `TYPIST_BUNDLE_ID` -- its bundle identifier, e.g. `com.tinyspeck.slackmacgap`
 - `TYPIST_WINDOW` -- title of the focused window
-- `TYPIST_LANGUAGES` -- comma-separated language hints, e.g. `en,bg`
-- `TYPIST_MODEL` -- the transcription model, e.g. `gpt-transcribe`
 - `TYPIST_MODIFIERS` -- modifiers held through the activation gesture, comma-separated in a fixed order, e.g. `option` or `command,option`
 
 Hold Option while double-tapping Shift (`⌥⇧⇧`) and the script sees `TYPIST_MODIFIERS=option` -- one gesture that can mean two things, like "clean this up" versus "type it verbatim".

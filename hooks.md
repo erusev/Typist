@@ -31,6 +31,9 @@ The dictation's context comes as environment variables, so one script can behave
 - `TYPIST_WINDOW` -- title of the focused window
 - `TYPIST_LANGUAGES` -- comma-separated language hints, e.g. `en,bg`
 - `TYPIST_MODEL` -- the transcription model, e.g. `gpt-transcribe`
+- `TYPIST_MODIFIERS` -- modifiers held through the activation gesture, comma-separated in a fixed order, e.g. `option` or `command,option`
+
+Hold Option while double-tapping Shift (`⌥⇧⇧`) and the script sees `TYPIST_MODIFIERS=option` -- one gesture that can mean two things, like "clean this up" versus "type it verbatim".
 
 Variables with no value are absent rather than empty.
 
